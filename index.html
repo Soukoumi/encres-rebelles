@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Encres Rebelles</title>
+<meta name="claude:search" content="Site et guide du jeu Roblox Encres Rebelles, un RPG au tour par tour sur la peinture. Trois pages : l'histoire du jeu et de ses 40 héros, la fiche de chaque personnage avec ses attaques, et le classement S A B C D avec les meilleures équipes. Papier crème, coups de pinceau de couleur, dessins chibi. Aussi : wiki, tier list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap">
+<style>
+:root{color-scheme:light;--p:#f3ead7;--c:#fffaf0;--i:#231d2e;--m:#5d5468;--o:#d8641e;--v:#6a3fa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--p);color:var(--i);font:19px/1.5 "Patrick Hand",ui-rounded,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Permanent Marker","Patrick Hand",cursive;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,48px)}h3{font-size:25px}
+p{margin:0 0 .8em;max-width:64ch}img{display:block;max-width:100%}
+a{color:inherit}button,input,select,summary{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--o);outline-offset:3px}
+[hidden]{display:none!important}
+.b{padding:clamp(34px,5vw,72px) max(5vw,16px)}.w{max-width:1200px;margin:auto}
+nav{position:sticky;top:0;z-index:9;background:var(--i);color:#fff;display:flex;gap:6px;padding:8px max(5vw,12px);justify-content:center}
+nav a{padding:9px 16px;text-decoration:none;border-radius:6px;font-size:20px;white-space:nowrap}
+nav a[aria-current]{background:var(--o);color:#fff}
+/* accueil */
+.hero{background:#231f26;color:#fff;position:relative;overflow:hidden;min-height:min(620px,82vh);display:grid;place-items:center;padding:30px 16px 0}
+.hero i{position:absolute;left:-4%;width:108%;height:17%;background:var(--k);-webkit-mask:url(img/trait.webp) center/100% 100%;mask:url(img/trait.webp) center/100% 100%}
+.hero div{position:relative;text-align:center;align-self:start;max-width:820px}
+.hero h1{font-size:clamp(46px,9.5vw,104px);-webkit-text-stroke:12px #231d2e;paint-order:stroke fill;rotate:-3deg;margin:12px 0 14px}
+.hero p{background:#231d2e;padding:12px 20px;border-radius:8px;margin:0 auto;font-size:20px;max-width:56ch}
+.hero img{position:relative;align-self:end;width:min(1000px,100%);margin-top:14px}
+/* histoire */
+.intro .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,5vw,70px);align-items:center}
+.intro img{max-height:560px;margin:auto}
+blockquote{margin:18px 0 0;font:24px/1.25 "Permanent Marker",cursive}
+.ch{background:var(--f)}
+.ch .w{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:center}
+.ch:nth-child(even) .w{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.ch:nth-child(even) figure{order:2}
+figure{margin:0;text-align:center}figure img{width:100%;max-width:300px;aspect-ratio:1;object-fit:contain;margin:auto}figcaption{font-size:18px;line-height:1.3}
+figcaption b{font:22px "Permanent Marker",cursive;display:block}
+.ch p{font-size:21px;margin-top:12px}
+details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:var(--i);color:#fff;border-radius:6px;list-style:none}summary::-webkit-details-marker{display:none}
+details ol{padding-left:28px;margin:14px 0 0;columns:2 320px;column-gap:36px}details li{break-inside:avoid;margin-bottom:8px;line-height:1.35}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px 30px;margin-top:26px}
+.pers article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+.pers img{width:104px;height:104px;object-fit:cover;object-position:top;background:var(--f);border:3px solid var(--i);border-radius:8px}
+.pers p{margin:4px 0;line-height:1.4}.pers h3{font-size:21px}.pers a{min-height:32px;display:inline-block}
+.mu{color:var(--m)}
+/* personnages */
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+input,select{height:46px;padding:0 12px;border:3px solid var(--i);border-radius:8px;background:var(--c);font-size:18px}input{flex:1 1 220px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.ca{border:4px solid var(--b);background:var(--f);border-radius:10px;padding:0;cursor:pointer;overflow:hidden;text-align:center;display:block;text-decoration:none;transition:translate .12s}
+.ca:hover{translate:0 -4px}.ca img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top}
+.ca span{display:block;background:var(--c);padding:6px 4px 8px;line-height:1.2}.ca b{display:block;font-size:20px}
+dialog{border:5px solid var(--i);border-radius:14px;background:var(--c);color:var(--i);padding:0;width:min(1000px,calc(100vw - 20px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:#231d2ecc}
+.fi{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.fi>div:first-child{background:var(--f);padding:22px}.fi>div:last-child{padding:22px clamp(16px,3vw,32px) 28px}
+.fi img{width:100%;max-width:290px;aspect-ratio:1;object-fit:contain;margin:auto}
+.x{position:sticky;top:8px;float:right;margin:8px 8px -56px 0;z-index:2;width:48px;height:48px;border-radius:50%;border:3px solid var(--i);background:#cf3527;color:#fff;font-size:24px;cursor:pointer}
+.ta{display:inline-block;padding:2px 10px;border-radius:5px;background:var(--i);color:#fff;margin:0 6px 6px 0;font-size:17px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px 10px;align-items:center;margin-top:12px}.st u{height:14px;background:#0002;border-radius:4px;overflow:hidden}.st u::before{content:"";display:block;height:100%;width:var(--l);background:var(--i)}
+.at{border-top:3px solid var(--i);padding:10px 0}.at b{font-size:21px}.at p{margin:2px 0 0;line-height:1.35}.at small{font-size:17px;color:var(--m);margin-left:8px}
+.fi h3{margin:20px 0 8px}
+/* classement */
+.ti{display:grid;grid-template-columns:92px minmax(0,1fr);border:4px solid var(--i);border-radius:10px;overflow:hidden;margin-bottom:12px;background:var(--c)}
+.ti>b{background:var(--f);display:grid;place-items:center;font:56px "Permanent Marker",cursive}
+.ti>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;padding:12px}
+.mi{text-align:center;text-decoration:none;line-height:1.15;font-size:17px}.mi img{width:100%;max-width:92px;aspect-ratio:1;object-fit:cover;object-position:top;margin:0 auto 4px;border:3px solid var(--b);border-radius:8px;background:var(--f)}
+.mi span{display:block;font-size:16px;color:var(--m)}
+.eq{border-top:4px solid var(--i);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 40px;align-items:center}
+.eq .li{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.eq p{margin:6px 0 0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 40px;margin-top:22px}.ro .li{display:grid;grid-template-columns:repeat(3,minmax(0,98px));gap:12px;margin-top:10px}
+.som{background:var(--i);color:#fff}.som .mu{color:#cfc6dc}
+footer{background:var(--i);color:#fff;text-align:center;padding:34px 16px}footer p{margin:0 auto}
+@media(max-width:720px){.intro .w,.ch .w,.ch:nth-child(even) .w,.fi,.eq{grid-template-columns:minmax(0,1fr)}.ch:nth-child(even) figure{order:0}figure img{max-width:220px}.intro img{max-height:380px}nav{justify-content:start;padding-inline:8px}nav a{padding:9px 10px;font-size:17px}.ti{grid-template-columns:54px minmax(0,1fr)}.ti>b{font-size:38px}.ti>div{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.gr{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.fi img{max-width:200px}}
+@media(prefers-reduced-motion:reduce){.ca{transition:none}}
+</style></head><body>
+<nav aria-label="Pages"><a href="#histoire">Histoire</a><a href="#personnages">Personnages</a><a href="#classement">Classement</a></nav>
+<main>
+<section id="v-histoire">
+<header class="hero"><div><h1>Encres Rebelles</h1><p>Irodori était la ville la plus colorée du monde. Achrome, le Roi sans Couleur, a volé toutes ses couleurs. À toi de les reprendre.</p></div><img src="img/groupe.webp" alt="Akane, Wadatsumi, Niji, Kaguya et Kuro côte à côte" width="1500" height="620"></header>
+<div class="b intro"><div class="w"><div><h2>Le monde était peint</h2><p style="margin-top:16px">À Irodori, une couleur n'est pas une décoration. C'est un élément. Le rouge brûle, le bleu coule, le marron porte les montagnes, le vert pousse, le gris souffle, le jaune éclaire, et le noir fait tomber la nuit. Enlève une couleur, et ce qu'elle tenait debout s'arrête avec elle.</p><p>Une nuit, Achrome les a prises. On appelle ça le grand vol. Au matin, la mer était transparente, les lanternes froides et la lune blanche comme du papier. Ses serviteurs, les Pâles, se sont partagé les couleurs : chacun en ronge une et la garde prisonnière.</p><p>Mais il reste des gens qui ont sauvé un bout de couleur. Une écharpe rouge. Un seau de bleu. Une graine verte au fond d'une poche. Ce sont eux, les encres rebelles. Et derrière Achrome, quelqu'un d'autre marche sans faire de bruit.</p><blockquote>« Une couleur, c'est une dispute. Je vous ai offert le silence. »</blockquote><p class="mu">Achrome, le Roi sans Couleur</p></div><img src="img/achrome_entier.webp" alt="Achrome, tout en blanc, couronne penchée, menton posé sur la main"></div></div>
+<div id="chap"></div>
+<div class="b"><div class="w"><h2>L'histoire de chaque personnage</h2><p style="margin-top:12px">Quarante personnes, et quarante façons d'avoir perdu une couleur.</p><div class="pers" id="pers"></div></div></div>
+</section>
+<section id="v-personnages" hidden><div class="b"><div class="w"><h2>Les personnages</h2><p style="margin-top:12px">Touche un personnage pour voir ses attaques, son passif et ses statistiques au niveau 1.</p>
+<div class="fil"><input id="q" type="search" placeholder="Chercher un nom" aria-label="Chercher un nom"><select id="fr" aria-label="Rareté"></select><select id="fe" aria-label="Élément"></select><select id="fo" aria-label="Rôle"></select></div>
+<p id="vide" hidden>Aucun personnage ne correspond. Enlève un filtre.</p><div class="gr" id="gr"></div></div></div></section>
+<section id="v-classement" hidden><div class="b"><div class="w"><h2>Classement des personnages</h2><p style="margin-top:12px" id="meth"></p><div id="tiers" style="margin-top:22px"></div></div></div>
+<div class="b" style="background:#ffdf9a"><div class="w"><h2>Les meilleures équipes</h2><p style="margin:12px 0 22px" id="meq"></p><div id="eqs"></div></div></div>
+<div class="b"><div class="w"><h2>Les meilleurs de chaque rôle</h2><div class="ro" id="roles"></div></div></div>
+<div class="b som"><div class="w"><h2>Bien lire ce tableau</h2><p style="margin-top:14px">Les combats sont joués par l'ordinateur, sans équipement, sans trait et sans étoile. Un bon joueur, un bon trait ou une tenue complète peuvent faire monter un personnage d'un rang.</p><p>Un personnage C reste utile : bien accompagné, et avec une couleur forte contre le boss, il passe devant un A mal choisi.</p></div></div></section>
+</main>
+<footer><p>Encres Rebelles, sur Roblox. Textes, dessins et chiffres viennent du jeu, version 1.1.</p></footer>
+<dialog id="fiche" aria-labelledby="fn"><button class="x" id="fx" aria-label="Fermer la fiche">✕</button><div id="fc"></div></dialog>
+<script src="donnees.js"></script>
+<script src="portraits.js"></script>
+<script>{
+const $=i=>document.getElementById(i),H=Object.fromEntries(D.heros.map(h=>[h.id,h])),R={Common:'#8d8577',Rare:'#2f7fd0',Epic:'#8a4fd0',Legendary:'#e0a020',Mythic:'#d23a30',Secret:'#231d2e'},RO=Object.keys(R),
+fond=e=>`color-mix(in srgb,${D.el[e][2]} 42%,#fff6e4)`,sty=h=>`--b:${R[h.r]};--f:${fond(h.e)}`,court=h=>h.n.split(' ')[0],KI={basic:'Attaque',skill:'Compétence',ult:'Ultime',guard:'Garde'};
+document.querySelector('.hero').insertAdjacentHTML('afterbegin',Object.values(D.el).slice(0,7).map((e,k)=>`<i style="--k:${e[2]};top:${2+k*13.4}%;translate:${[0,3,-2,2,-3,1,-1][k]}% 0"></i>`).join(''));
+$('chap').innerHTML=D.chap.map((c,k)=>`<article class="b ch" style="--f:${fond(c.e)}"><div class="w"><figure><img src="${P[c.bi]}" alt="${c.b}"><figcaption><b>${c.b}</b>${c.bt}</figcaption></figure><div><h2>${k+1}. ${c.n}</h2><p>${c.x}</p><p><b>${c.e=='ArcEnCiel'?"Couleurs sauvées : tout l'arc-en-ciel":'Couleur rendue : '+(c.nu?`le ${D.el[c.e][1]} ${c.nu}`:'le '+D.el[c.e][1])}.</b>${c.bi=='achrome'?'':` « ${c.bq} »`}</p><details><summary>Les 10 niveaux</summary><ol>${c.nv.map(n=>`<li><b>${n[0]}.</b> ${n[1]}</li>`).join('')}</ol></details></div></div></article>`).join('');
+const tri=[...D.heros].sort((a,b)=>RO.indexOf(b.r)-RO.indexOf(a.r)||a.n.localeCompare(b.n));
+$('pers').innerHTML=tri.map(h=>`<article><img src="${P[h.id]}" alt="" style="${sty(h)}"><div><h3>${h.n}</h3><span class="mu">${h.t}</span><p>${h.h}</p><p class="mu">${h.p}</p><a href="#perso-${h.id}">Voir ses attaques</a></div></article>`).join('');
+const opt=(i,t,l)=>$(i).innerHTML=`<option value="">${t}</option>`+l.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
+opt('fr','Toutes les raretés',RO.map(r=>[r,D.ra[r]]));opt('fe','Tous les éléments',Object.entries(D.el).map(([k,e])=>[k,e[0]]));opt('fo','Tous les rôles',Object.keys(D.ro).map(r=>[r,r]));
+const sans=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const liste=()=>{const l=tri.filter(h=>sans(h.n).includes(sans($('q').value.trim()))&&(!$('fr').value||h.r==$('fr').value)&&(!$('fe').value||h.e==$('fe').value)&&(!$('fo').value||h.o==$('fo').value));$('vide').hidden=l.length>0;$('gr').innerHTML=l.map(h=>`<a class="ca" href="#perso-${h.id}" style="${sty(h)}"><img src="${P[h.id]}" alt=""><span><b>${court(h)}</b>${D.el[h.e][0]}, ${h.o}</span></a>`).join('')};
+for(const i of['q','fr','fe','fo'])$(i).addEventListener('input',liste);liste();
+const act=l=>l.map(a=>`<div class="at"><b>${a.n}</b><small>${KI[a.k]}${a.c?`, ${a.c} énergie`:''}</small><p>${a.d}</p></div>`).join(''),MAX=[0,1,2,3].map(k=>Math.max(...D.heros.map(h=>h.s[k])));
+const dessins=f=>{if(self.CORPS)return f();const s=document.createElement('script');s.src='corps.js';s.onload=f;document.body.append(s)};
+const fiche=h=>{const b=D.el[h.e][3];$('fc').innerHTML=`<div class="fi"><div style="${sty(h)}"><img data-c="${h.id}" alt="${h.n}"><h2 id="fn" style="font-size:32px;margin-top:10px">${h.n}</h2><p>${h.t}</p><span class="ta" style="background:${R[h.r]}">${D.ra[h.r]}</span><span class="ta">${D.el[h.e][0]}</span><span class="ta">${h.o}</span><div class="st">${['PV','ATQ','DÉF','VIT'].map((n,k)=>`<b>${n}</b><u style="--l:${h.s[k]/MAX[k]*100}%"></u><span>${h.s[k]}</span>`).join('')}</div>${b?`<p style="margin-top:14px">Fort contre ${D.el[b][0]}.</p>`:''}</div><div><p style="padding-right:46px"><b>${h.use}</b></p><p class="mu">« ${h.q} »</p><h3>Attaques</h3>${act(h.a)}<h3>Passif : ${h.pa[0]}</h3><p>${h.pa[1]}</p>${h.ev?`<div style="--f:${fond(h.e)};background:var(--f);border-radius:10px;padding:16px;margin-top:20px"><h3 style="margin-top:0">Éveil : ${h.ev.t}</h3><img data-c="${h.id}_eveil" alt="${h.n}, forme éveillée"><p class="mu">« ${h.ev.q} »</p><p>Au niveau 50, avec ses 4 artefacts : ${h.ev.art.join(', ')}.</p>${act(h.ev.a)}<h3>Passif : ${h.ev.pa[0]}</h3><p>${h.ev.pa[1]}</p></div>`:''}</div></div>`;dessins(()=>{for(const m of document.querySelectorAll('[data-c]'))m.src=CORPS[m.dataset.c]});if(!$('fiche').open)$('fiche').showModal();$('fiche').scrollTop=0};
+const C=D.comb,cl=C.heros.map(([k,v])=>({h:H[k.replace('*','')],a:k.endsWith('*'),v})).sort((x,y)=>y.v-x.v),fr=v=>String(v).replace('.',','),
+mi=(h,a,t)=>`<a class="mi" href="#perso-${h.id}" style="${sty(h)}"><img src="${P[h.id+(a?'_eveil':'')]}" alt="">${court(h)}${a?' éveillé'+(/^(kaguya|niji)$/.test(h.id)?'e':''):''}${t?`<span>${t}</span>`:''}</a>`;
+$('meth').textContent=C.methode;$('meq').textContent=C.methodeEquipes;
+$('tiers').innerHTML=C.rangs.map(([n,min,col],k)=>`<div class="ti"><b style="--f:${col}">${n}</b><div>${cl.filter(x=>x.v>=min&&(k==0||x.v<C.rangs[k-1][1])).map(x=>mi(x.h,x.a,fr(x.v)+' %')).join('')}</div></div>`).join('');
+$('eqs').innerHTML=C.equipes.map(e=>`<div class="eq"><div><h3>${e.n}</h3><p>${e.x}</p><p class="mu">Synergies : ${e.s.map(s=>`${s} (${D.sy[s].replace(/\.$/,'').replace(" pour l'équipe",'')})`).join(' ; ')}.</p></div><div class="li">${e.h.map(k=>mi(H[k.replace('*','')],k.endsWith('*'),H[k.replace('*','')].o)).join('')}</div></div>`).join('');
+$('roles').innerHTML=Object.keys(D.ro).map(r=>`<div><h3>${r}</h3><p style="margin:4px 0 0">${D.ro[r]}</p><div class="li">${cl.filter(x=>!x.a&&x.h.o==r).slice(0,3).map(x=>mi(x.h,0,fr(x.v)+' %')).join('')}</div></div>`).join('');
+let vue='histoire',pos=0;
+const route=()=>{const h=location.hash.slice(1),p=h.startsWith('perso-')&&H[h.slice(6)];if(p){fiche(p);return}if($('fiche').open)$('fiche').close();const v=['personnages','classement'].includes(h)?h:'histoire',change=v!=vue;vue=v;for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='v-'+v;for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.hash=='#'+v);if(change)scrollTo(0,0);else scrollTo(0,pos)};
+addEventListener('scroll',()=>{if(!$('fiche').open)pos=scrollY},{passive:true});
+$('fiche').addEventListener('close',()=>{if(location.hash.startsWith('#perso-'))location.hash=vue});$('fx').onclick=()=>$('fiche').close();$('fiche').onclick=e=>{if(e.target==$('fiche'))$('fiche').close()};
+addEventListener('hashchange',route);route();
+}</script></body></html>
