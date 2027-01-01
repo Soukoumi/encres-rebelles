@@ -107,16 +107,38 @@ input,select{height:50px;padding:0 14px;border:3px solid var(--i);border-radius:
 .up .vi{align-self:start;text-align:center}.up .vi div{position:relative;height:360px}.up .vi div::before{content:"";position:absolute;inset:0 16%;background:var(--k);-webkit-mask:var(--ms) center top/100% 100%;mask:var(--ms) center top/100% 100%}.up .vi img{position:absolute;inset:20px 0 0;height:340px;width:100%;object-fit:contain}
 .up h3{font-size:clamp(28px,3.6vw,42px);margin-bottom:18px}.up .at{--s:60px;grid-template-columns:60px minmax(0,1fr);align-items:center}.up .at p b{font-size:inherit}
 .cad{display:inline-flex;align-items:center;gap:8px;background:var(--f);border:3px solid var(--i);border-radius:12px;padding:5px 14px;font-weight:900;--s:30px;margin-top:10px}
+/* tester */
+.tt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}
+.pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pl li{position:relative;border:3px solid var(--i);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}.pl .vd{border-style:dashed;min-height:236px;display:grid;place-items:center;text-align:center;color:var(--m);font-weight:700;padding:8px}
+.pl .im{height:170px;background:var(--f)}.pl .im img{width:100%;height:100%;object-fit:contain;padding:8px 4px 0}.pl b{display:block;text-align:center;border-top:6px solid var(--b);padding:5px 4px 2px}
+.pl .x{position:absolute;right:5px;top:5px;width:36px;height:36px;border:3px solid var(--i);border-radius:50%;background:#fff;display:grid;place-items:center;padding:0}.x svg{width:16px;height:16px;stroke:var(--i);stroke-width:5;stroke-linecap:round}
+.pl .ev{margin:auto 8px 8px;min-height:36px;padding:0;border:3px solid var(--i);border-radius:10px;background:#fff;font-weight:900;font-size:15px}.pl .ev[aria-pressed=true]{background:var(--i);color:#fff}.pl .sv{min-height:44px;margin:0}
+.op{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}.op label{display:flex;align-items:center;gap:10px;font-weight:700;flex:1 1 100%;cursor:pointer}.op input{flex:none;width:26px;height:26px;accent-color:#17141f}
+.ch2{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px;max-height:430px;overflow:auto;padding:4px 6px 4px 2px}
+.ch2 button{border:0;background:none;padding:0;text-align:center;line-height:1.2;font-size:14px;font-weight:700}.ch2 img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border:3px solid var(--b);border-radius:14px;background:var(--f);margin-bottom:3px}.ch2 button[aria-pressed=true]{opacity:.35}
+.ba{height:18px;border:3px solid var(--i);border-radius:99px;overflow:hidden;background:#fff;margin:12px 0}.ba i{display:block;height:100%;width:0;background:#ff6fba}
+.nt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:34px}.nt>b{display:grid;place-items:center;height:150px;border:5px solid var(--i);border-radius:28px;background:var(--f);color:var(--i);font:400 96px/1 "Potta One",sans-serif}.nt p{margin:8px 0 0}.nt h3{font-size:clamp(28px,4vw,46px)}
+.gl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,60px);align-items:start}.gl h3{margin:0 0 8px}.gl h3:not(:first-child){margin-top:38px}
+.tb{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-variant-numeric:tabular-nums}.tb th{font-size:14px;font-weight:700;text-align:center;padding:0;overflow-wrap:anywhere}.tb th:first-child{width:36%;text-align:left}.tb th span{display:flex;align-items:center;gap:8px;line-height:1.15}.tb th img{width:40px;height:40px;object-fit:cover;object-position:top;flex:none}
+.tb button{width:100%;height:44px;padding:0;border:2px solid var(--i);border-radius:9px;background:var(--c);font-weight:900;font-size:15px}.tb button:hover{translate:0 -2px}
+.qf li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}.qf img{width:58px;height:58px;object-fit:cover;object-position:top;border:3px solid var(--b);border-radius:14px;background:var(--f)}.qf u{display:block;text-decoration:none;height:12px;border:2px solid var(--i);border-radius:9px;overflow:hidden;background:#fff}.qf u::before{content:"";display:block;height:100%;width:var(--l2);background:var(--c)}.qf small{display:block;font-weight:700;font-size:14px;line-height:1.3;margin-top:3px}
+.pp{border:3px solid var(--i);border-radius:18px;background:#fff;padding:16px;margin-top:14px;display:grid;gap:12px}.pp div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pp .mi{width:84px}.pp p{margin:0}
+dialog{width:min(860px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border:4px solid var(--i);border-radius:22px;padding:18px;background:var(--t);color:var(--i)}dialog::backdrop{background:#17141fcc}
+.ar2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin:14px 0}.ar2 h4{margin:0;font-size:16px}
+.cb{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;border-radius:12px;padding:4px;border:3px solid transparent;margin-top:6px}.cb img{width:52px;height:52px;object-fit:cover;object-position:top}.cb b{font-size:15px;line-height:1.15;display:block}.cb u{display:block;height:12px;border:2px solid var(--i);border-radius:9px;overflow:hidden;background:#fff}.cb u::before{content:"";display:block;height:100%;width:var(--l2);background:#3fae5a;transition:width .25s}.cb.a{border-color:var(--i);background:#ffe89a}.cb.m{opacity:.4;filter:grayscale(1)}.cb em{position:absolute;right:6px;top:2px;font-style:normal;font-weight:900;color:#c9252d}.cb em.s{color:#1d7a38}
+.dt{min-height:56px;display:grid;place-items:center;text-align:center;background:var(--i);color:#fff;border-radius:12px;padding:6px 14px;font-weight:900}
 /* classement */
 .rg{display:grid;grid-template-columns:96px minmax(0,1fr);border:4px solid var(--i);border-radius:18px;overflow:hidden;margin-bottom:14px;background:#fff}.rg>b{background:var(--f);display:grid;place-items:center;font:400 58px "Potta One",sans-serif;border-right:4px solid var(--i)}.rg>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 10px;padding:14px}
 .mi{text-align:center;text-decoration:none;line-height:1.2;font-size:15px;font-weight:700}.mi img{width:100%;max-width:92px;aspect-ratio:1;object-fit:cover;object-position:top;margin:0 auto 5px;border:3px solid var(--b);border-radius:14px;background:var(--f)}.mi:hover img{translate:0 -3px}.mi span{display:block;color:var(--m);font-size:14px}
 .eq{border-top:3px solid var(--i);padding:24px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:20px 44px;align-items:center}.eq p{margin:6px 0 0}
 .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px 44px;margin-top:26px}.ro h3{display:flex;align-items:center;gap:10px}.ro .l3{display:grid;grid-template-columns:repeat(3,minmax(0,98px));gap:12px;margin-top:12px}
 footer{background:var(--i);color:#fff;text-align:center;padding:34px 16px}footer p{margin:0 auto}
-@media(max-width:1000px){.nv{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.nx{grid-template-columns:minmax(0,1fr)}.fi .w,.de2{grid-template-columns:minmax(0,1fr)}.po2{height:400px}}
+@media(max-width:1000px){.tt,.gl{grid-template-columns:minmax(0,1fr)}.nv{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.nx{grid-template-columns:minmax(0,1fr)}.fi .w,.de2{grid-template-columns:minmax(0,1fr)}.po2{height:400px}}
 @media(max-width:760px){
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}:root{--h:0px}
-body>nav{position:fixed;inset:auto 0 0;height:calc(66px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:0;border-top:3px solid var(--i);gap:0}body>nav a{flex:1;flex-direction:column;justify-content:center;gap:0;padding:0 2px;font-size:11.5px;--s:30px}
+body>nav{position:fixed;inset:auto 0 0;height:calc(66px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:0;border-top:3px solid var(--i);gap:0}body>nav a{flex:1 1 auto;flex-direction:column;justify-content:center;gap:0;padding:0 1px;font-size:11px;--s:30px}
+.pl{grid-template-columns:repeat(2,minmax(0,1fr))}.pl .vd{min-height:130px}.pl .im{height:140px}.ch2{max-height:330px}.nt{grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:start}.nt>b{height:88px;font-size:56px;border-radius:20px}.tb{border-spacing:3px}.tb th:first-child{width:26%}.tb th{font-size:12px}.tb thead th{font-size:10px;letter-spacing:-.03em}.tb th img{display:none}.tb button{font-size:13px;height:42px}.ar2{gap:10px}.cb{grid-template-columns:36px minmax(0,1fr);gap:6px}.cb img{width:36px;height:36px}.cb b{font-size:13px}.ch2 button{font-size:13px}
 .hero{height:calc(100svh - 66px);min-height:560px}.li img{height:31%;bottom:var(--um)}.li span{display:none}.li:nth-child(odd) img{z-index:2}
 .mo,.ch,.up,.eq,.co,.an .w{grid-template-columns:minmax(0,1fr)}.mo img{max-height:400px}
 .tete{grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}.fl{width:56px;height:56px;border-radius:16px}.pt{gap:5px}.pt a{width:calc(20% - 12px);height:40px;border-radius:12px}.ch figure img{height:280px}
@@ -141,6 +163,11 @@ body>nav{position:fixed;inset:auto 0 0;height:calc(66px + env(safe-area-inset-bo
 <section id="v-maj" hidden><div class="an" id="an" hidden></div>
 <div class="b sombre"><div class="w"><h2>Les codes</h2><p style="margin-top:14px">Dans le jeu, touche le ticket en haut de l'écran et tape ton code. Chaque code marche une fois par joueur.</p><div class="co" id="codes"></div></div></div>
 <div class="b"><div class="w"><h2>Les mises à jour</h2><div id="notes"></div></div></div></section>
+<section id="v-tester" hidden><div class="b"><div class="w"><h2>Teste ton équipe</h2><p style="margin-top:14px">Choisis jusqu'à 4 héros. L'ordinateur joue les combats du jeu, avec les mêmes règles, et il note ton équipe. Tout le monde est au niveau 50.</p>
+<div class="tt"><div><ol class="pl" id="pl"></ol><div class="op"><label><input type="checkbox" id="eqp"> Avec la tenue conseillée, en Légendaire niveau 15</label><button class="bt n" id="go">Tester l'équipe</button><button class="bt" id="alea">Équipe au hasard</button></div></div>
+<div><div class="fil" style="margin-top:0"><div class="el" id="te" role="group" aria-label="Élément"></div><input id="tq" type="search" placeholder="Chercher un nom" aria-label="Chercher un héros"></div><div class="ch2" id="ch2"></div></div></div>
+<div id="att" hidden><p id="etat" role="status" style="margin:24px 0 0;font-weight:900"></p><div class="ba"><i></i></div></div></div></div>
+<div class="b" id="res" style="background:#ffe89a" hidden></div><dialog id="film" aria-label="Combat"></dialog></section>
 <section id="v-classement" hidden><div class="b"><div class="w"><h2>Classement des personnages</h2><p style="margin:14px 0 26px" id="meth"></p><div id="tiers"></div></div></div>
 <div class="b" style="background:#ffe89a"><div class="w"><h2>Les meilleures équipes</h2><p style="margin:14px 0 24px" id="meq"></p><div id="eqs"></div></div></div>
 <div class="b"><div class="w"><h2>Les meilleurs de chaque rôle</h2><div class="ro" id="roles"></div></div></div>
@@ -155,7 +182,7 @@ const sty=h=>`--b:${R[h.r]};--k:${kol(h.e)};--f:${pale(h.e)};--ms:${coup(h.id)}`
 const RG=Math.ceil(Object.keys(D.ic).length/16),ic=n=>`<span class="ic" aria-hidden="true" style="--x:${D.ic[n]%16/15*100}%;--y:${Math.floor(D.ic[n]/16)/(RG-1)*100}%"></span>`;
 const fl=s=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s<0?'M15 4L7 12L15 20':'M9 4L17 12L9 20'}"/></svg>`,nb=v=>v.toLocaleString('fr-FR'),gains=g=>`<ul class="ga">${g.map(([n,v,i])=>`<li>${ic(i)}${nb(v)} ${n.toLowerCase()}</li>`).join('')}</ul>`;
 const f=/^(kaguya|niji|fuwa|komori)$/;
-$('nav').innerHTML=[['accueil','maison','Accueil'],['chapitre-1','Histoire','Histoire'],['personnages','Formation','Personnages'],['maj','Cadeaux','Mises à jour'],['classement','Trophee','Classement']].map(([h,i,n])=>`<a href="#${h}">${ic(i)}<span>${n}</span></a>`).join('');
+$('nav').innerHTML=[['accueil','maison','Accueil'],['chapitre-1','Histoire','Histoire'],['personnages','Formation','Personnages'],['tester','Raids','Tester'],['maj','Cadeaux','Mises à jour'],['classement','Trophee','Classement']].map(([h,i,n])=>`<a href="#${h}">${ic(i)}<span>${n}</span></a>`).join('');
 // accueil : une couleur, un héros
 $('hero').insertAdjacentHTML('afterbegin',['akane','setsuna','sana','toge','fuwa','kaguya','komori'].map((i,n)=>`<a class="li" href="#perso-${i}" style="${sty(H[i])};--n:${n};--up:${[74,52,96,52,96,52,74][n]}px;--um:${n%2?'25%':'3%'};--ms:url(img/coup_${n%4}.webp)"><i></i><img src="img/c_${i}.webp" alt=""><span>${court(H[i])}</span></a>`).join(''));
 const carte=h=>`<a class="ca" href="#perso-${h.id}" style="${sty(h)}"><span class="de" style="display:block"><img src="img/c_${h.id}.webp" alt="" loading="lazy"></span>${ic('el_'+h.e)}${D.neuf.includes(h.id)?'<em>Nouveau</em>':''}<span class="no"><b>${court(h)}</b><small>${D.ra[h.r]}, ${h.o}</small></span></a>`;
@@ -218,9 +245,63 @@ $('eqs').innerHTML=C.equipes.map(e=>`<div class="eq"><div><h3>${e.n}</h3><p>${e.
 $('roles').innerHTML=Object.keys(D.ro).map(r=>`<div><h3>${ic(D.ro[r][1])}${r}</h3><p style="margin:6px 0 0">${D.ro[r][0]}</p><div class="l3">${cl.filter(x=>!x.a&&x.h.o==r).slice(0,3).map(x=>mi(x.h,0,vg(x.v)+' %')).join('')}</div></div>`).join('');
 $('pied').textContent=`Encres Rebelles, sur Roblox. Textes, dessins et chiffres viennent du jeu, version ${D.maj[0].v}.`;
 // pages
+// tester : moteur.js, le moteur de combat du jeu, n'est chargé qu'en ouvrant l'onglet
+let charge,eqT=[],tour=0,telem='';
+const moteur=()=>window.Tester?Promise.resolve():charge||=new Promise((ok,non)=>{const s=document.createElement('script');s.src='moteur.js';s.onload=ok;s.onerror=()=>{charge=null;s.remove();non()};document.head.append(s)}),att=()=>new Promise(r=>setTimeout(r));
+const croix='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>',img=(i,ev)=>`<img src="img/t_${i}${ev?'_eveil':''}.webp" alt="">`;
+const range=()=>document.querySelector('#v-tester .w').append($('att')),places=()=>{tour++;range();$('att').hidden=$('res').hidden=true;$('go').disabled=!eqT.length;$('pl').innerHTML=[0,1,2,3].map(k=>{const x=eqT[k];if(!x)return'<li class="vd">Place libre</li>';const h=H[x[0]];return`<li style="${sty(h)}"><div class="im"><img src="img/c_${h.id}${x[1]?'_eveil':''}.webp" alt=""></div><b>${court(h)}</b>${h.ev?`<button class="ev" data-k="${k}" aria-pressed="${!!x[1]}">Éveil</button>`:'<span class="sv"></span>'}<button class="x" data-x="${k}" aria-label="Retirer ${court(h)}">${croix}</button></li>`}).join('');
+for(const b of $('ch2').children)b.setAttribute('aria-pressed',eqT.some(x=>x[0]==b.dataset.h))};
+$('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)eqT.splice(b.dataset.x,1);else eqT[b.dataset.k][1]^=1;places();$('pl').querySelector(`[data-k="${b.dataset.k}"]`)?.focus()};
+const choix=()=>{$('ch2').innerHTML=tri.filter(h=>sans(h.n).includes(sans($('tq').value.trim()))&&(!telem||h.e==telem)).map(h=>`<button data-h="${h.id}" style="${sty(h)}" aria-pressed="${eqT.some(x=>x[0]==h.id)}"><img src="img/t_${h.id}.webp" alt="" loading="lazy">${court(h)}</button>`).join('')||'<p style="grid-column:1/-1">Aucun héros ne correspond.</p>'};
+$('ch2').onclick=e=>{const i=e.target.closest('button')?.dataset.h;if(!i)return;const k=eqT.findIndex(x=>x[0]==i);if(k>=0)eqT.splice(k,1);else if(eqT.length<4)eqT.push([i,0]);else return;places()};
+$('te').innerHTML=$('fe').innerHTML;$('te').onclick=e=>{const b=e.target.closest('button');if(!b)return;telem=telem==b.dataset.e?'':b.dataset.e;for(const x of $('te').children)x.setAttribute('aria-pressed',x.dataset.e==telem);choix()};
+$('tq').oninput=choix;$('eqp').onchange=places;choix();places();
+$('alea').onclick=()=>{const l=[...D.heros];eqT=[0,1,2,3].map(()=>[l.splice(Math.floor(Math.random()*l.length),1)[0].id,0]);places()};
+const teinteV=v=>v>=.8?'#8fdc8a':v>=.5?'#ffe57a':v>0?'#ffb27a':'#ff8a7a',pc=v=>Math.round(v*100)+' %';
+// Joue la liste de tâches sans figer la page. Renvoie faux si l'équipe a changé entre-temps.
+const enchaine=async(n,f,texte)=>{const moi=tour;$('att').hidden=false;$('etat').textContent=texte;let t=performance.now();for(let k=0;k<n;k++){f(k);if(performance.now()-t>30){$('att').querySelector('i').style.width=(k+1)/n*100+'%';await att();if(moi!=tour)return false;t=performance.now()}}$('att').hidden=true;return true};
+const FOIS=5;
+$('go').onclick=async()=>{range();const moi=++tour,eq=$('eqp').checked,E=eqT.map(x=>[...x]);$('res').hidden=true;$('go').disabled=true;
+try{await moteur()}catch{$('att').hidden=false;$('etat').textContent='Les combats n’ont pas pu se charger. Réessaie.';$('go').disabled=false;return}
+if(moi!=tour)return;const M=Tester,F=[...M.histoire.flatMap((m,d)=>m.map((f,c)=>({f,d,c}))),...M.raids.flatMap((r,c)=>r.f.map((f,d)=>({f,d,c,r})))],cpt=M.compteur(E.length);
+const fini=await enchaine(F.length,k=>{Object.assign(F[k],M.serie(E,F[k].f,eq,FOIS,cpt.total))},`L'ordinateur joue ${F.length*FOIS} combats…`);if(!fini)return;
+let etage=0;if(!await enchaine(M.tour.length,k=>{if(etage==k&&[1,2,3].some(()=>M.serie(E,M.tour[k],eq,1).v))etage++},'Il monte la Tour…'))return;
+$('go').disabled=false;resultat(E,eq,F,cpt.c,etage)};
+const resultat=(E,eq,F,cpt,etage)=>{const M=Tester,HI=F.slice(0,50),note=HI.reduce((s,f)=>s+f.p,0)/50*100,rep=M.rep[+eq],mieux=Math.min(99,Math.floor(rep.filter(x=>x<note).length/rep.length*100)),[L,,col]=C.rangs[[95,80,50,20,0].findIndex(x=>mieux>=x)];
+const plein=M.modes.findLastIndex((_,d)=>HI.every(f=>f.d>d||f.v>=.5)),mur=HI.find(f=>f.v<.5),B=mur&&M.fiche(mur.f[0][0]),fort=B&&Object.keys(D.el).filter(k=>D.el[k][3]==B.e).map(k=>D.el[k][0]),sy=M.liens(E.map(x=>x[0]));
+const md=Math.max(...cpt.map(c=>c.d),1),ms=Math.max(...cpt.map(c=>c.s),1),td=cpt.reduce((s,c)=>s+c.d,0)||1,ts=cpt.reduce((s,c)=>s+c.s,0)||1;
+const cases=(l,n)=>l.map(f=>`<td><button data-f="${F.indexOf(f)}" style="--c:${teinteV(f.v)}" aria-label="${n}, ${f.r?M.degres[f.d]:M.modes[f.d]} : ${pc(f.v)} de victoires. Voir un combat">${Math.round(f.v*100)}</button></td>`).join('');
+$('res').innerHTML=`<div class="w"><div class="nt"><b style="--f:${col}">${L}</b><div><h3>${Math.round(note)} sur 100</h3><p><b>${mieux?`Mieux que ${mieux} % des équipes de 4 tirées au hasard${eq?', avec la même tenue':''}`:'Une équipe de 4 tirée au hasard fait mieux'}.</b></p><p>${plein>=0?`Elle bat tous les boss de l'histoire jusqu'en ${M.modes[plein]}. `:''}${mur?`Premier mur : ${B.n}, en ${M.modes[mur.d]}.${fort.length?` Couleur forte contre ce boss : ${fort.join(' ou ')}.`:''}`:'Aucun boss ne lui résiste.'}</p><p>${sy.length?`Synergies actives : ${sy.map(s=>`<b>${s}</b> (${(D.sy[s]||'').replace(/\.$/,'')})`).join(' ; ')}.`:'Aucune synergie active.'}</p></div></div>
+<div class="gl"><div><h3>Boss de l'histoire</h3><p>Combats gagnés sur 100. Touche une case pour regarder un combat.</p><table class="tb"><thead><tr><th scope="col">Boss</th>${M.modes.map(m=>`<th scope="col">${m}</th>`).join('')}</tr></thead><tbody>${D.chap.map((c,k)=>`<tr><th scope="row"><span>${img(c.bi)}${c.b}</span></th>${cases(HI.filter(f=>f.c==k),c.b)}</tr>`).join('')}</tbody></table><h3>Tour de l'Infini</h3><p>${etage?`Elle monte jusqu'à l'étage <b>${etage}</b>${etage==M.tour.length?' et plus':''}, avec trois essais par étage.`:"Elle ne passe pas le premier étage."}</p>
+<h3>Faire mieux</h3><p>L'ordinateur change un héros après l'autre et garde le meilleur résultat.</p><button class="bt" id="ia">Chercher un échange</button><div id="idee" aria-live="polite"></div></div>
+<div><h3>Ce que fait chacun</h3><ul class="qf">${E.map(([i,ev],k)=>`<li style="${sty(H[i])}">${img(i,ev)}<div><u style="--l2:${cpt[k].d/md*100}%;--c:#ff6a4a"></u><small>${pc(cpt[k].d/td)} des dégâts</small><u style="--l2:${cpt[k].s/ms*100}%;--c:#4fc860;margin-top:6px"></u><small>${pc(cpt[k].s/ts)} des soins et boucliers</small></div></li>`).join('')}</ul>
+<h3>Raids</h3><table class="tb"><thead><tr><th scope="col">Raid</th>${M.degres.map(m=>`<th scope="col">${m}</th>`).join('')}</tr></thead><tbody>${M.raids.map((r,k)=>`<tr><th scope="row">${r.n}</th>${cases(F.filter(f=>f.r&&f.c==k),r.n)}</tr>`).join('')}</tbody></table>
+</div></div></div>`;
+$('res').hidden=false;$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+for(const b of $('res').querySelectorAll('[data-f]'))b.onclick=()=>film(E,eq,F[b.dataset.f]);
+$('ia').onclick=()=>{$('ia').hidden=true;cherche(E,eq,HI,note)}};
+// Essaie tous les échanges sur les combats les plus serrés, puis rejoue les meilleurs sur les 50 boss.
+const cherche=async(E,eq,HI,note)=>{const M=Tester,ser=[...HI].sort((a,b)=>Math.abs(a.p-.6)-Math.abs(b.p-.6)).slice(0,8),T=[];
+for(let k=0;k<Math.min(4,E.length+1);k++)for(const h of D.heros){if(E.some((x,j)=>x[0]==h.id&&j!=k))continue;for(const ev of h.ev?[0,1]:[0]){if(E[k]&&E[k][0]==h.id&&E[k][1]==ev)continue;const q=E.map(x=>[...x]);q[k]=[h.id,ev];T.push({q,k,s:0,simple:E[k]?RO.indexOf(h.r)<=RO.indexOf(H[E[k][0]].r)&&ev<=E[k][1]:!ev&&E.some(x=>RO.indexOf(h.r)<=RO.indexOf(H[x[0]].r))})}}
+const bas=$('idee');const texte=`Il essaie ${T.length} échanges…`;bas.after($('att'));
+if(!await enchaine(T.length,i=>{for(const f of ser)T[i].s+=M.serie(T[i].q,f.f,eq,1).p},texte))return;
+T.sort((a,b)=>b.s-a.s);const fin=[...new Set([...T.slice(0,4),...T.filter(x=>x.simple).slice(0,4)])];
+if(!await enchaine(fin.length*50,i=>{const x=fin[Math.floor(i/50)];x.n=(x.n||0)+M.serie(x.q,HI[i%50].f,eq,3).p*2},'Il vérifie les meilleurs…'))return;
+fin.sort((a,b)=>b.n-a.n);const g=x=>Math.round(x.n)-Math.round(note),a=fin.find(x=>x.simple&&g(x)>=2),b=fin.find(x=>g(x)>=2),l=[a&&['Sans héros plus rare',a],b&&b!=a&&['Avec tous les héros',b]].filter(Boolean);
+bas.innerHTML=l.map(([t,x],i)=>{const de=E[x.k],[h,ev]=x.q[x.k];return`<div class="pp"><p><b>${t} : +${g(x)} points</b></p><div>${de?mi(H[de[0]],de[1])+'<b>devient</b>':'<b>Ajoute</b>'}${mi(H[h],ev)}</div><button class="bt" data-i="${i}">Essayer</button></div>`}).join('')||'<p style="margin-top:12px"><b>Aucun échange ne fait vraiment mieux.</b></p>';
+for(const k of bas.querySelectorAll('button'))k.onclick=()=>{eqT=l[k.dataset.i][1].q;places();$('v-tester').scrollIntoView();$('go').click()}};
+let bob;const film=(E,eq,f)=>{const M=Tester,d=$('film'),x=M.raconte(E,f.f,eq),n=f.r?`${f.r.n}, ${M.degres[f.d]}`:`${M.fiche(f.f[0][0]).n}, ${M.modes[f.d]}`;clearInterval(bob);
+const un=(u,k)=>`<div class="cb" data-u="${k+1}"><img src="img/t_${u.im}.webp" alt=""><div><b>${u.camp=='ally'?court(H[u.id]):u.n}</b><u style="--l2:100%"></u></div></div>`,cote=c=>x.debut.map((u,k)=>u.camp==c?un(u,k):'').join('');
+d.innerHTML=`<h3>${n}</h3><div class="ar2"><div><h4>Ton équipe</h4>${cote('ally')}</div><div><h4>Ennemis</h4>${cote('foe')}</div></div><div class="dt">Le combat commence</div><div class="op"><button class="bt n" data-a="fin">Aller à la fin</button><button class="bt" data-a="re">Un autre combat</button><button class="bt" data-a="ferme">Fermer</button></div>`;
+const U=[...d.querySelectorAll('.cb')],U2=k=>U.find(u=>u.dataset.u==k);let i=0;
+const pose=s=>{for(const u of U){const k=+u.dataset.u,v=s.d[k],hp=s.pv[k-1];u.querySelector('u').style.setProperty('--l2',hp/x.debut[k-1].max*100+'%');u.classList.toggle('m',hp<=0);u.classList.toggle('a',k==s.s);u.querySelector('em')?.remove();if(v)u.insertAdjacentHTML('beforeend',`<em class="${v>0?'s':''}">${v>0?'+':''}${typeof v=='number'?nb(v):v}</em>`)}
+const q=x.debut[s.s-1];d.querySelector('.dt').textContent=`${q.camp=='ally'?court(H[q.id]):q.n} : ${s.x}`};
+const fin=()=>{clearInterval(bob);if(x.suite.length)pose(x.suite.at(-1));d.querySelector('.dt').textContent=`${x.gagne?'Victoire':'Défaite'} en ${x.tours} tour${x.tours>1?'s':''}`;d.querySelector('[data-a=fin]').hidden=true};
+d.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='fin')fin();if(a=='re')film(E,eq,f);if(a=='ferme')d.close()};d.onclose=()=>clearInterval(bob);if(!d.open)d.showModal();
+bob=setInterval(()=>{if(i<x.suite.length)pose(x.suite[i++]);else fin()},700)};
 let vue='';const hauteurs={};
 const route=()=>{const h=location.hash.slice(1),n=h.match(/^chapitre-(\d+)$/),p=h.startsWith('perso-')&&H[h.slice(6)];let v='accueil';
-if(n&&D.chap[n[1]-1]||h=='histoire'){v='chapitre';ouvre(n?n[1]-1:0)}else if(p){v='perso';fiche(p)}else if(['personnages','maj','classement'].includes(h))v=h;
+if(n&&D.chap[n[1]-1]||h=='histoire'){v='chapitre';ouvre(n?n[1]-1:0)}else if(p){v='perso';fiche(p)}else if(['personnages','tester','maj','classement'].includes(h))v=h;if(v=='tester')moteur();
 const meme=v==vue;vue=v;for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='v-'+v;for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash.startsWith('#'+(v=='perso'?'personnages':v)));
 document.title=(p?p.n+' | ':'')+'Encres Rebelles';if(!(meme&&v=='chapitre'&&scrollY<300))scrollTo(0,v=='personnages'?hauteurs.personnages||0:0)};
 addEventListener('scroll',()=>{if(!$('v-'+vue).hidden)hauteurs[vue]=scrollY},{passive:true});
