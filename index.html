@@ -99,7 +99,8 @@ input,select{height:50px;padding:0 14px;border:3px solid var(--i);border-radius:
 .co{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
 .tk{background:#ff6fba;color:var(--i);border:4px solid var(--i);border-radius:20px;padding:20px;position:relative;display:flex;flex-direction:column}
 .tk::before,.tk::after{content:"";position:absolute;top:84px;width:26px;height:26px;border:4px solid var(--i);border-radius:50%;background:var(--i)}.tk::before{left:-17px}.tk::after{right:-17px}
-.tk .po{font-size:34px;padding-bottom:20px;border-bottom:4px dashed var(--i);margin-bottom:16px;letter-spacing:.03em}
+.rb{align-self:start;background:var(--i);color:#fff;border-radius:10px;padding:4px 12px;margin:0 0 14px;font-variant-numeric:tabular-nums}.tk[data-z]{background:#ffb8dc}
+.tk .po{font-size:clamp(20px,1.95vw,27px);white-space:nowrap;min-height:58px;padding-bottom:20px;border-bottom:4px dashed var(--i);margin-bottom:16px;letter-spacing:.03em}
 .ga{display:grid;gap:6px;margin-bottom:16px}.ga li{display:flex;align-items:center;gap:10px;font-weight:700;--s:34px}.tk .bt{margin-top:auto}
 .an{background:#ffd83a;border-bottom:4px solid var(--i)}.an .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 50px;align-items:center;padding-block:30px}.an .ga{grid-template-columns:repeat(2,auto);gap:6px 26px;margin:14px 0 0}.an .te4{display:flex}.an .te4 img{width:104px;height:104px;object-fit:cover;object-position:top}
 .up{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,5vw,70px);padding:clamp(36px,5vw,70px) 0;border-top:4px solid var(--i)}.up:first-child{border:0;padding-top:20px}
@@ -139,7 +140,7 @@ body>nav{position:fixed;inset:auto 0 0;height:calc(66px + env(safe-area-inset-bo
 <section id="v-perso" hidden></section>
 <section id="v-maj" hidden><div class="an" id="an" hidden></div>
 <div class="b sombre"><div class="w"><h2>Les codes</h2><p style="margin-top:14px">Dans le jeu, touche le ticket en haut de l'écran et tape ton code. Chaque code marche une fois par joueur.</p><div class="co" id="codes"></div></div></div>
-<div class="b"><div class="w"><h2>Les mises à jour</h2><div id="maj"></div></div></div></section>
+<div class="b"><div class="w"><h2>Les mises à jour</h2><div id="notes"></div></div></div></section>
 <section id="v-classement" hidden><div class="b"><div class="w"><h2>Classement des personnages</h2><p style="margin:14px 0 26px" id="meth"></p><div id="tiers"></div></div></div>
 <div class="b" style="background:#ffe89a"><div class="w"><h2>Les meilleures équipes</h2><p style="margin:14px 0 24px" id="meq"></p><div id="eqs"></div></div></div>
 <div class="b"><div class="w"><h2>Les meilleurs de chaque rôle</h2><div class="ro" id="roles"></div></div></div>
@@ -203,10 +204,11 @@ ${eqs.length?`<h3>Ses meilleures équipes</h3>${eqs.map(e=>`<p style="margin-bot
 for(const b of $('v-perso').querySelectorAll('.fl'))b.onclick=()=>voisin(+b.dataset.s);
 for(const b of $('v-perso').querySelectorAll('[data-f]'))b.onclick=()=>{fiche(h,b.dataset.f);$('v-perso').querySelector(`[data-f="${b.dataset.f}"]`).focus()}};
 // mises à jour
-$('codes').innerHTML=D.codes.map(([c,g])=>`<div class="tk"><span class="po">${c}</span>${gains(g)}<button class="bt" data-c="${c}">Copier</button></div>`).join('');
+$('codes').innerHTML=D.codes.map(([c,g,z])=>`<div class="tk" ${z?`data-z="${z}"`:''}><span class="po">${c}</span>${z?'<p class="rb" role="timer"></p>':''}${gains(g)}<button class="bt" data-c="${c}">Copier</button></div>`).join('');
 $('codes').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copié'}catch{getSelection().selectAllChildren(b.parentNode.firstChild);b.textContent='Sélectionné'}setTimeout(()=>b.textContent='Copier',1800)};
+const reste=()=>{for(const t of document.querySelectorAll('[data-z]')){const s=Math.floor(t.dataset.z-Date.now()/1e3);if(s<=0){t.remove();continue}t.querySelector('.rb').innerHTML=`Finit dans <b>${[[Math.floor(s/86400),'j'],[Math.floor(s/3600)%24,'h'],[Math.floor(s/60)%60,'min'],[s%60,'s']].filter((x,i,l)=>i==3||l.slice(0,i+1).some(y=>y[0])).map(x=>x.join(' ')).join(' ')}</b>`}};reste();setInterval(reste,1000);
 const A=D.an,nu=Date.now()/1e3;if(nu>=A.de&&nu<A.a){$('an').hidden=false;$('an').innerHTML=`<div class="w"><div><h2>Cadeau du nouvel an</h2><p style="margin:10px 0 0">Connecte-toi avant le 2 janvier à minuit (heure de Paris) et choisis un Mythique parmi les quatre, avec en plus :</p>${gains(A.g)}</div><div class="te4">${A.h.map(i=>`<a href="#perso-${i}" aria-label="${H[i].n}"><img src="img/t_${i}.webp" alt=""></a>`).join('')}</div></div>`}
-$('maj').innerHTML=D.maj.map(m=>`<article class="up" style="${sty(H[m.h])}"><div class="vi"><div><img src="img/c_${m.h}.webp" alt="${H[m.h].n}" loading="lazy"></div></div><div><p style="margin:0;font-weight:900">Version ${m.v}</p><h3>${m.t}</h3>${m.l.map(l=>`<div class="at">${ic(l[0])}<div><b>${l[1]}</b><p>${l[2]}</p></div></div>`).join('')}<span class="cad">${ic(m.g[0][2])}Cadeau dans la fenêtre UPDATE : ${m.g.map(g=>`${nb(g[1])} ${g[0].toLowerCase()}`).join(', ')}</span></div></article>`).join('');
+$('notes').innerHTML=D.maj.map(m=>`<article class="up" style="${sty(H[m.h])}"><div class="vi"><div><img src="img/c_${m.h}.webp" alt="${H[m.h].n}" loading="lazy"></div></div><div><p style="margin:0;font-weight:900">Version ${m.v}</p><h3>${m.t}</h3>${m.l.map(l=>`<div class="at">${ic(l[0])}<div><b>${l[1]}</b><p>${l[2]}</p></div></div>`).join('')}<span class="cad">${ic(m.g[0][2])}Cadeau dans la fenêtre UPDATE : ${m.g.map(g=>`${nb(g[1])} ${g[0].toLowerCase()}`).join(', ')}</span></div></article>`).join('');
 // classement
 $('meth').textContent=C.methode;$('meq').textContent=C.methodeEquipes;
 $('tiers').innerHTML=C.rangs.map(([n,min,col],k)=>`<div class="rg"><b style="--f:${col}">${n}</b><div>${cl.filter(x=>x.v>=min&&(k==0||x.v<C.rangs[k-1][1])).map(x=>mi(x.h,x.a,vg(x.v)+' %')).join('')}</div></div>`).join('');
