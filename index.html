@@ -260,12 +260,14 @@ $('alea').onclick=()=>{const l=[...D.heros];eqT=[0,1,2,3].map(()=>[l.splice(Math
 const teinteV=v=>v>=.8?'#8fdc8a':v>=.5?'#ffe57a':v>0?'#ffb27a':'#ff8a7a',pc=v=>Math.round(v*100)+' %';
 // Joue la liste de tâches sans figer la page. Renvoie faux si l'équipe a changé entre-temps.
 const enchaine=async(n,f,texte)=>{const moi=tour;$('att').hidden=false;$('etat').textContent=texte;let t=performance.now();for(let k=0;k<n;k++){f(k);if(performance.now()-t>30){$('att').querySelector('i').style.width=(k+1)/n*100+'%';await att();if(moi!=tour)return false;t=performance.now()}}$('att').hidden=true;return true};
-const FOIS=5;
-$('go').onclick=async()=>{range();const moi=++tour,eq=$('eqp').checked,E=eqT.map(x=>[...x]);$('res').hidden=true;$('go').disabled=true;
+// La note ne dépend pas de l'ordre des héros : ils se battent toujours rangés par nom.
+const parNom=(a,b)=>a[0]<b[0]?-1:1;
+const FOIS=10;
+$('go').onclick=async()=>{range();const moi=++tour,eq=$('eqp').checked,E=eqT.map(x=>[...x]).sort(parNom);$('res').hidden=true;$('go').disabled=true;
 try{await moteur()}catch{$('att').hidden=false;$('etat').textContent='Les combats n’ont pas pu se charger. Réessaie.';$('go').disabled=false;return}
 if(moi!=tour)return;const M=Tester,F=[...M.histoire.flatMap((m,d)=>m.map((f,c)=>({f,d,c}))),...M.raids.flatMap((r,c)=>r.f.map((f,d)=>({f,d,c,r})))],cpt=M.compteur(E.length);
 const fini=await enchaine(F.length,k=>{Object.assign(F[k],M.serie(E,F[k].f,eq,FOIS,cpt.total))},`L'ordinateur joue ${F.length*FOIS} combats…`);if(!fini)return;
-let etage=0;if(!await enchaine(M.tour.length,k=>{if(etage==k&&[1,2,3].some(()=>M.serie(E,M.tour[k],eq,1).v))etage++},'Il monte la Tour…'))return;
+let etage=0;if(!await enchaine(M.tour.length,k=>{if(etage==k&&M.serie(E,M.tour[k],eq,3).v)etage++},'Il monte la Tour…'))return;
 $('go').disabled=false;resultat(E,eq,F,cpt.c,etage)};
 const resultat=(E,eq,F,cpt,etage)=>{const M=Tester,HI=F.slice(0,50),note=HI.reduce((s,f)=>s+f.p,0)/50*100,rep=M.rep[+eq],mieux=Math.min(99,Math.floor(rep.filter(x=>x<note).length/rep.length*100)),[L,,col]=C.rangs[[95,80,50,20,0].findIndex(x=>mieux>=x)];
 const plein=M.modes.findLastIndex((_,d)=>HI.every(f=>f.d>d||f.v>=.5)),mur=HI.find(f=>f.v<.5),B=mur&&M.fiche(mur.f[0][0]),fort=B&&Object.keys(D.el).filter(k=>D.el[k][3]==B.e).map(k=>D.el[k][0]),sy=M.liens(E.map(x=>x[0]));
@@ -282,22 +284,22 @@ for(const b of $('res').querySelectorAll('[data-f]'))b.onclick=()=>film(E,eq,F[b
 $('ia').onclick=()=>{$('ia').hidden=true;cherche(E,eq,HI,note)}};
 // Essaie tous les échanges sur les combats les plus serrés, puis rejoue les meilleurs sur les 50 boss.
 const cherche=async(E,eq,HI,note)=>{const M=Tester,ser=[...HI].sort((a,b)=>Math.abs(a.p-.6)-Math.abs(b.p-.6)).slice(0,8),T=[];
-for(let k=0;k<Math.min(4,E.length+1);k++)for(const h of D.heros){if(E.some((x,j)=>x[0]==h.id&&j!=k))continue;for(const ev of h.ev?[0,1]:[0]){if(E[k]&&E[k][0]==h.id&&E[k][1]==ev)continue;const q=E.map(x=>[...x]);q[k]=[h.id,ev];T.push({q,k,s:0,simple:E[k]?RO.indexOf(h.r)<=RO.indexOf(H[E[k][0]].r)&&ev<=E[k][1]:!ev&&E.some(x=>RO.indexOf(h.r)<=RO.indexOf(H[x[0]].r))})}}
+for(let k=0;k<Math.min(4,E.length+1);k++)for(const h of D.heros){if(E.some((x,j)=>x[0]==h.id&&j!=k))continue;for(const ev of h.ev?[0,1]:[0]){if(E[k]&&E[k][0]==h.id&&E[k][1]==ev)continue;const q=E.map(x=>[...x]);q[k]=[h.id,ev];q.sort(parNom);T.push({q,k,h:[h.id,ev],s:0,simple:E[k]?RO.indexOf(h.r)<=RO.indexOf(H[E[k][0]].r)&&ev<=E[k][1]:!ev&&E.some(x=>RO.indexOf(h.r)<=RO.indexOf(H[x[0]].r))})}}
 const bas=$('idee');const texte=`Il essaie ${T.length} échanges…`;bas.after($('att'));
 if(!await enchaine(T.length,i=>{for(const f of ser)T[i].s+=M.serie(T[i].q,f.f,eq,1).p},texte))return;
-T.sort((a,b)=>b.s-a.s);const fin=[...new Set([...T.slice(0,4),...T.filter(x=>x.simple).slice(0,4)])];
-if(!await enchaine(fin.length*50,i=>{const x=fin[Math.floor(i/50)];x.n=(x.n||0)+M.serie(x.q,HI[i%50].f,eq,3).p*2},'Il vérifie les meilleurs…'))return;
+T.sort((a,b)=>b.s-a.s);const fin=[...new Set([...T.slice(0,2),...T.filter(x=>x.simple).slice(0,2)])];
+if(!await enchaine(fin.length*50,i=>{const x=fin[Math.floor(i/50)];x.n=(x.n||0)+M.serie(x.q,HI[i%50].f,eq,FOIS).p*2},'Il vérifie les meilleurs…'))return;
 fin.sort((a,b)=>b.n-a.n);const g=x=>Math.round(x.n)-Math.round(note),a=fin.find(x=>x.simple&&g(x)>=2),b=fin.find(x=>g(x)>=2),l=[a&&['Sans héros plus rare',a],b&&b!=a&&['Avec tous les héros',b]].filter(Boolean);
-bas.innerHTML=l.map(([t,x],i)=>{const de=E[x.k],[h,ev]=x.q[x.k];return`<div class="pp"><p><b>${t} : +${g(x)} points</b></p><div>${de?mi(H[de[0]],de[1])+'<b>devient</b>':'<b>Ajoute</b>'}${mi(H[h],ev)}</div><button class="bt" data-i="${i}">Essayer</button></div>`}).join('')||'<p style="margin-top:12px"><b>Aucun échange ne fait vraiment mieux.</b></p>';
+bas.innerHTML=l.map(([t,x],i)=>{const de=E[x.k],[h,ev]=x.h;return`<div class="pp"><p><b>${t} : +${g(x)} points</b></p><div>${de?mi(H[de[0]],de[1])+'<b>devient</b>':'<b>Ajoute</b>'}${mi(H[h],ev)}</div><button class="bt" data-i="${i}">Essayer</button></div>`}).join('')||'<p style="margin-top:12px"><b>Aucun échange ne fait vraiment mieux.</b></p>';
 for(const k of bas.querySelectorAll('button'))k.onclick=()=>{eqT=l[k.dataset.i][1].q;places();$('v-tester').scrollIntoView();$('go').click()}};
-let bob;const film=(E,eq,f)=>{const M=Tester,d=$('film'),x=M.raconte(E,f.f,eq),n=f.r?`${f.r.n}, ${M.degres[f.d]}`:`${M.fiche(f.f[0][0]).n}, ${M.modes[f.d]}`;clearInterval(bob);
+let bob;const film=(E,eq,f,k=0)=>{const M=Tester,d=$('film'),x=M.raconte(E,f.f,eq,k),n=f.r?`${f.r.n}, ${M.degres[f.d]}`:`${M.fiche(f.f[0][0]).n}, ${M.modes[f.d]}`;clearInterval(bob);
 const un=(u,k)=>`<div class="cb" data-u="${k+1}"><img src="img/t_${u.im}.webp" alt=""><div><b>${u.camp=='ally'?court(H[u.id]):u.n}</b><u style="--l2:100%"></u></div></div>`,cote=c=>x.debut.map((u,k)=>u.camp==c?un(u,k):'').join('');
 d.innerHTML=`<h3>${n}</h3><div class="ar2"><div><h4>Ton équipe</h4>${cote('ally')}</div><div><h4>Ennemis</h4>${cote('foe')}</div></div><div class="dt">Le combat commence</div><div class="op"><button class="bt n" data-a="fin">Aller à la fin</button><button class="bt" data-a="re">Un autre combat</button><button class="bt" data-a="ferme">Fermer</button></div>`;
 const U=[...d.querySelectorAll('.cb')],U2=k=>U.find(u=>u.dataset.u==k);let i=0;
 const pose=s=>{for(const u of U){const k=+u.dataset.u,v=s.d[k],hp=s.pv[k-1];u.querySelector('u').style.setProperty('--l2',hp/x.debut[k-1].max*100+'%');u.classList.toggle('m',hp<=0);u.classList.toggle('a',k==s.s);u.querySelector('em')?.remove();if(v)u.insertAdjacentHTML('beforeend',`<em class="${v>0?'s':''}">${v>0?'+':''}${typeof v=='number'?nb(v):v}</em>`)}
 const q=x.debut[s.s-1];d.querySelector('.dt').textContent=`${q.camp=='ally'?court(H[q.id]):q.n} : ${s.x}`};
 const fin=()=>{clearInterval(bob);if(x.suite.length)pose(x.suite.at(-1));d.querySelector('.dt').textContent=`${x.gagne?'Victoire':'Défaite'} en ${x.tours} tour${x.tours>1?'s':''}`;d.querySelector('[data-a=fin]').hidden=true};
-d.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='fin')fin();if(a=='re')film(E,eq,f);if(a=='ferme')d.close()};d.onclose=()=>clearInterval(bob);if(!d.open)d.showModal();
+d.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='fin')fin();if(a=='re')film(E,eq,f,(k+1)%FOIS);if(a=='ferme')d.close()};d.onclose=()=>clearInterval(bob);if(!d.open)d.showModal();
 bob=setInterval(()=>{if(i<x.suite.length)pose(x.suite[i++]);else fin()},700)};
 let vue='';const hauteurs={};
 const route=()=>{const h=location.hash.slice(1),n=h.match(/^chapitre-(\d+)$/),p=h.startsWith('perso-')&&H[h.slice(6)];let v='accueil';
